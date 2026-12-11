@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Google - Search Ads",
+    "channelDevName": "Google-Search-Ads"
+  },
+  {
+    "name": "Performance",
+    "channelDevName": "Performance"
+  },
+  {
+    "name": "Direct",
+    "channelDevName": "Direct"
+  },
+  {
+    "name": "App",
+    "channelDevName": "App"
+  }
+]
+
+

@@ -1,0 +1,1 @@
+ALTER TABLE `cp_user_profile` ADD `passport_number` VARCHAR(25) NULL DEFAULT NULL AFTER `mobile`;

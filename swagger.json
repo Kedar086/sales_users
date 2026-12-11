@@ -1,0 +1,676 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "User",
+    "description": "User documentation ",
+    "version": "1.0"
+  },
+  "produces": [
+    "application/json"
+  ],
+  "basePath": "/game/v1/",
+  "securityDefinitions": {
+    "token": {
+      "type": "apiKey",
+      "name": "token",
+      "in": "header"
+    }
+  },
+  "paths": {
+    "/user/account/info": {
+      "get": {
+        "operationId": "accountInfo",
+        "tags": [
+          "account"
+        ],
+        "description": "get user account info",
+        "parameters": [{
+            "name": "userId",
+            "in": "query",
+            "description": "userId is required",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {},
+        "security": [{
+          "token": []
+        }]
+      }
+    },
+    "/user/email/exists": {
+      "get": {
+        "operationId": "checkEmailExists",
+        "tags": [
+          "email"
+        ],
+        "description": "Checks if email is available",
+        "parameters": [{
+            "name": "email",
+            "in": "query",
+            "description": "email is required",
+            "required": true,
+            "type": "string",
+            "value": "test@yopmail.com"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/profile/info": {
+      "get": {
+        "operationId": "get User Profile Info",
+        "tags": [
+          "profile"
+        ],
+        "description": "get user profile info",
+        "parameters": [{
+            "name": "userId",
+            "in": "query",
+            "description": "userId is required",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/mobile/exists": {
+      "get": {
+        "operationId": "checkMobileExists",
+        "tags": [
+          "mobile"
+        ],
+        "description": "Checks if mobile is available",
+        "parameters": [{
+            "name": "mobile",
+            "in": "query",
+            "description": "mobile is required",
+            "required": true,
+            "type": "string",
+            "value": "1111111111"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/changePassword": {
+      "post": {
+        "operationId": "changePassword",
+        "tags": [
+          "profile"
+        ],
+        "description": "Change user password",
+        "parameters": [{
+            "name": "token",
+            "in": "header",
+            "description": "Enter token",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "userId",
+            "in": "formData",
+            "description": "Enter userId",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "currentPassword",
+            "in": "formData",
+            "description": "Enter Current Password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "newPassword",
+            "in": "formData",
+            "description": "Enter New Password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "confirmPassword",
+            "in": "formData",
+            "description": "Enter Confirm Password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/username/exists": {
+      "get": {
+        "operationId": "username exits",
+        "tags": [
+          "profile"
+        ],
+        "description": "user api to check username",
+        "parameters": [
+          {
+            "name": "userName",
+            "in": "query",
+            "description": "new username",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/username/update": {
+      "post": {
+        "operationId": "userLogin",
+        "tags": [
+          "profile"
+        ],
+        "description": "user api to update username",
+        "parameters": [{
+            "name": "userName",
+            "in": "formData",
+            "description": "new username",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "userId",
+            "in": "formData",
+            "description": "userId",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appName",
+            "in": "formData",
+            "description": "appName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "avtarId",
+            "in": "formData",
+            "description": "avtarId",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/sendOtp": {
+      "post": {
+        "summary": "User registration/Signup api",
+        "parameters": [{
+            "name": "user",
+            "in": "formData",
+            "description": "Mobile",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "Source",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "reqFrom",
+            "in": "formData",
+            "description": "reqFrom",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "LOGIN"
+            ]
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resend",
+            "in": "formData",
+            "description": "resend",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "operationId": "user-register-otp",
+        "tags": [
+          "Registeration",
+          "SignUp"
+        ],
+        "description": "Send mobile otp to register/login a user",
+        "responses": {}
+      }
+    },
+    "/user/login/verifyOtp": {
+      "post": {
+        "operationId": "userLoginverifyOtp",
+        "tags": [
+          "Login"
+        ],
+        "description": "send otp with user verify otp",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id of user",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "platform",
+            "in": "formData",
+            "description": "email / mobile",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "code",
+            "in": "formData",
+            "description": "code is otp come on mobile/email",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+
+          },
+          {
+            "name": "deviceId",
+            "in": "formData",
+            "description": "deviceId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "deviceName",
+            "in": "formData",
+            "description": "deviceName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "osVersion",
+            "in": "formData",
+            "description": "osVersion",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appVersion",
+            "in": "formData",
+            "description": "appVersion",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    
+    "/user/forgot-password/detect-user": {
+      "post": {
+        "operationId": "forgotPasswordDetectUser",
+        "tags": [
+          "Forgot Password"
+        ],
+        "description": "forget password detect user api",
+        "parameters": [{
+            "name": "user",
+            "in": "formData",
+            "description": "User Name/ Email/ Mobile",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "Platform from",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appName",
+            "in": "formData",
+            "description": "appName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/forgot-password/send-otp": {
+      "post": {
+        "operationId": "forgotPasswordSendOtp",
+        "tags": [
+          "Forgot Password"
+        ],
+        "description": "forget password send otp api",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "platform",
+            "in": "formData",
+            "description": "platform",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "mobile",
+              "email"
+            ]
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "source igame/igamelive/pokerschool",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "resend",
+            "in": "formData",
+            "description": "resend",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/forgot-password/verify-otp": {
+      "post": {
+        "operationId": "forgotPasswordVerifyOtp",
+        "tags": [
+          "Forgot Password"
+        ],
+        "description": "Forget password verify otp api",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "code",
+            "in": "formData",
+            "description": "Otp",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "platform",
+            "in": "formData",
+            "description": "Mobile / Email",
+            "required": true,
+            "enum": [
+              "mobile",
+              "email"
+            ]
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "igame / igamelive / Pokerschool",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/forgot-password/change": {
+      "post": {
+        "operationId": "forgotPasswordChangePassword",
+        "tags": [
+          "Forgot Password"
+        ],
+        "description": "Forget password change password api",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "newPassword",
+            "in": "formData",
+            "description": "Enter your new password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "confirmPassword",
+            "in": "formData",
+            "description": "Confirm your new password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "code",
+            "in": "formData",
+            "description": "Otp",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "igame / igamelive / Pokerschool",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/token/create": {
+      "post": {
+        "operationId": "Create Token",
+        "tags": [
+          "Token"
+        ],
+        "description": "Create User Token",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/token/validate": {
+      "get": {
+        "parameters": [{
+            "name": "token",
+            "in": "header",
+            "description": "insert user token",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "operationId": "validate Token",
+        "tags": [
+          "Token"
+        ],
+        "description": "validate User Token",
+        "responses": {}
+      }
+    },
+    "/user/general/info": {
+      "get": {
+        "summary": "User General Info",
+        "parameters": [{
+          "name": "userId",
+          "in": "query",
+          "description": "User Id",
+          "required": true,
+          "type": "number"
+        }],
+        "operationId": "User General Info",
+        "tags": [
+          "User General Info"
+        ],
+        "description": "User General Info",
+        "responses": {}
+      }
+    }
+  },
+  "definitions": {
+    "moduleCategory": {
+      "type": "object",
+      "required": [
+        "categoryDevName",
+        "categoryName",
+        "displayOrder",
+        "parentCategoryId"
+      ],
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "This field is used when we "
+        },
+        "categoryDevName": {
+          "type": "string",
+          "description": "Module Category Dev Name"
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "category name of module"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "display order of module"
+        },
+        "parentCategoryId": {
+          "type": "string",
+          "description": "Parent Id of Module but it is a object Id"
+        }
+      }
+    }
+  }
+}

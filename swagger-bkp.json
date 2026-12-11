@@ -1,0 +1,3004 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "User",
+    "description": "User documentation ",
+    "version": "1.0"
+  },
+  "produces": [
+    "application/json"
+  ],
+  "basePath": "/game/v1/",
+  "securityDefinitions": {
+    "token": {
+      "type": "apiKey",
+      "name": "token",
+      "in": "header"
+    }
+  },
+  "paths": {
+    "/user/account/info": {
+      "get": {
+        "operationId": "accountInfo",
+        "tags": [
+          "account"
+        ],
+        "description": "get user account info",
+        "parameters": [{
+            "name": "userId",
+            "in": "query",
+            "description": "userId is required",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {},
+        "security": [{
+          "token": []
+        }]
+      }
+    },
+    "/user/history/tds": {
+      "get": {
+        "operationId": "tds",
+        "tags": [
+          "history"
+        ],
+        "description": "get user tds",
+        "parameters": [{
+            "name": "userId",
+            "in": "query",
+            "description": "userId is required",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "dateRange",
+            "in": "query",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/ticket/info": {
+      "get": {
+        "operationId": "ticketInfo",
+        "tags": [
+          "tickets"
+        ],
+        "description": "get user ticket info",
+        "parameters": [{
+            "name": "userId",
+            "in": "query",
+            "description": "user Id is required",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "gameName",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/email/exists": {
+      "get": {
+        "operationId": "checkEmailExists",
+        "tags": [
+          "email"
+        ],
+        "description": "Checks if email is available",
+        "parameters": [{
+            "name": "email",
+            "in": "query",
+            "description": "email is required",
+            "required": true,
+            "type": "string",
+            "value": "test@yopmail.com"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/email/send-otp": {
+      "post": {
+        "operationId": "SendEmailVerificationOtp",
+        "tags": [
+          "email"
+        ],
+        "description": "Send user email otp",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User id is required",
+            "required": true,
+            "type": "integer",
+            "value": 14
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/email/confirm-otp": {
+      "post": {
+        "operationId": "ConfirmEmailVerificationOtp",
+        "tags": [
+          "email"
+        ],
+        "description": "Verify user email using otp",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "Userid is required",
+            "required": true,
+            "type": "integer",
+            "value": 14
+          },
+          {
+            "name": "code",
+            "in": "formData",
+            "description": "verification code is required",
+            "required": true,
+            "type": "integer",
+            "value": 14266
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/state": {
+      "get": {
+        "operationId": "getAllState",
+        "tags": [
+          "State"
+        ],
+        "description": "get all state",
+        "parameters": [],
+        "responses": {}
+      }
+    },
+    "/user/profile": {
+      "get": {
+        "operationId": "getUserProfile",
+        "tags": [
+          "profile"
+        ],
+        "description": "get user profile info",
+        "parameters": [{
+            "name": "userId",
+            "in": "query",
+            "description": "userId is required",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      },
+      "post": {
+        "operationId": "updateUserProfile",
+        "tags": [
+          "profile"
+        ],
+        "description": "update user profile",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "userId is required",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "firstName",
+            "in": "formData",
+            "description": "First Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "lastName",
+            "in": "formData",
+            "description": "Last Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "gender",
+            "in": "formData",
+            "description": "Gender",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "dateOfBirth",
+            "in": "formData",
+            "description": "Date of birth",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "mobile",
+            "in": "formData",
+            "description": "Mobile",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "in": "formData",
+            "description": "email",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "preferredNumber",
+            "in": "formData",
+            "description": "preferred NUmber 1 or 2",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "name": "alternateNumber",
+            "in": "formData",
+            "description": "Alternate NUmber",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "pan",
+            "in": "formData",
+            "description": "PAN",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "callFrom",
+            "in": "formData",
+            "description": "Call From",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "callTo",
+            "in": "formData",
+            "description": "Call To",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "in": "formData",
+            "description": "Address",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "city",
+            "in": "formData",
+            "description": "City",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "pincode",
+            "in": "formData",
+            "description": "Pincode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "stateId",
+            "in": "formData",
+            "description": "State Id",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/profile/info": {
+      "get": {
+        "operationId": "get User Profile Info",
+        "tags": [
+          "profile"
+        ],
+        "description": "get user profile info",
+        "parameters": [{
+            "name": "userId",
+            "in": "query",
+            "description": "userId is required",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/mobile/exists": {
+      "get": {
+        "operationId": "checkMobileExists",
+        "tags": [
+          "mobile"
+        ],
+        "description": "Checks if mobile is available",
+        "parameters": [{
+            "name": "mobile",
+            "in": "query",
+            "description": "mobile is required",
+            "required": true,
+            "type": "string",
+            "value": "1111111111"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/mobile/send-otp": {
+      "post": {
+        "operationId": "SendMobileVerificationOtp",
+        "tags": [
+          "mobile"
+        ],
+        "description": "Send user mobile otp",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "Enter user Id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "alternate",
+            "in": "formData",
+            "description": "Is verification for alternate ?",
+            "required": true,
+            "type": "boolean"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "From igame or Live or etc?",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/mobile/confirm-otp": {
+      "post": {
+        "operationId": "ConfirmMobileVerificationOtp",
+        "tags": [
+          "mobile"
+        ],
+        "description": "Verify user mobile using otp",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "Enter user Id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "code",
+            "in": "formData",
+            "description": "Enter OTP",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "alternate",
+            "in": "formData",
+            "description": "Is verification for alternate ?",
+            "required": true,
+            "type": "boolean"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+
+        ],
+        "responses": {}
+      }
+    },
+    "/user/changePassword": {
+      "post": {
+        "operationId": "changePassword",
+        "tags": [
+          "profile"
+        ],
+        "description": "Change user password",
+        "parameters": [{
+            "name": "token",
+            "in": "header",
+            "description": "Enter token",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "userId",
+            "in": "formData",
+            "description": "Enter userId",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "currentPassword",
+            "in": "formData",
+            "description": "Enter Current Password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "newPassword",
+            "in": "formData",
+            "description": "Enter New Password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "confirmPassword",
+            "in": "formData",
+            "description": "Enter Confirm Password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/login": {
+      "post": {
+        "operationId": "userLogin",
+        "tags": [
+          "Login"
+        ],
+        "description": "user login api",
+        "parameters": [{
+            "name": "userName",
+            "in": "formData",
+            "description": "User Name/ Email / phone No",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "password",
+            "in": "formData",
+            "description": "Password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appName",
+            "in": "formData",
+            "description": "appName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "deviceId",
+            "in": "formData",
+            "description": "deviceId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "deviceName",
+            "in": "formData",
+            "description": "deviceName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "osVersion",
+            "in": "formData",
+            "description": "osVersion",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appVersion",
+            "in": "formData",
+            "description": "appVersion",
+            "required": false,
+            "type": "string"
+          }
+
+        ],
+        "responses": {}
+      }
+    },
+    "/user/username/exists": {
+      "get": {
+        "operationId": "username exits",
+        "tags": [
+          "profile"
+        ],
+        "description": "user api to check username",
+        "parameters": [
+          {
+            "name": "userName",
+            "in": "query",
+            "description": "new username",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/username/update": {
+      "post": {
+        "operationId": "userLogin",
+        "tags": [
+          "profile"
+        ],
+        "description": "user api to update username",
+        "parameters": [{
+            "name": "userName",
+            "in": "formData",
+            "description": "new username",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "userId",
+            "in": "formData",
+            "description": "userId",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appName",
+            "in": "formData",
+            "description": "appName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "avtarId",
+            "in": "formData",
+            "description": "avtarId",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/admin/login": {
+      "post": {
+        "operationId": "adminLogin",
+        "tags": [
+          "Login"
+        ],
+        "description": "Admin login api",
+        "parameters": [{
+            "name": "userName",
+            "in": "formData",
+            "description": "User Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "password",
+            "in": "formData",
+            "description": "Password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/sfs/login": {
+      "post": {
+        "operationId": "sfsLogin",
+        "tags": [
+          "Login"
+        ],
+        "description": "SFS login api",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "sfsToken",
+            "in": "formData",
+            "description": "Sfs Token",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "client Name",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/login/otp": {
+      "post": {
+        "operationId": "userLoginOtp",
+        "tags": [
+          "Login"
+        ],
+        "description": "user login api with otp",
+        "parameters": [{
+            "name": "user",
+            "in": "formData",
+            "description": "User Name/ Email / phone No",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/login/sendOtp": {
+      "post": {
+        "operationId": "userLoginSendOtp",
+        "tags": [
+          "Login"
+        ],
+        "description": "send otp with user login flow",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id of user",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "platform",
+            "in": "formData",
+            "description": "email / mobile",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "email",
+              "mobile"
+            ]
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "website name sources",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "resend",
+            "in": "formData",
+            "description": "resend",
+            "required": false,
+            "type": "boolean"
+
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/sendOtp": {
+      "post": {
+        "summary": "User registration/Signup api",
+        "parameters": [{
+            "name": "user",
+            "in": "formData",
+            "description": "Mobile",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "Source",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "reqFrom",
+            "in": "formData",
+            "description": "reqFrom",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "LOGIN",
+              "SIGNUP"
+            ]
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resend",
+            "in": "formData",
+            "description": "resend",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "operationId": "user-register-otp",
+        "tags": [
+          "Registeration",
+          "SignUp"
+        ],
+        "description": "Send mobile otp to register/login a user",
+        "responses": {}
+      }
+    },
+    "/user/login/verifyOtp": {
+      "post": {
+        "operationId": "userLoginverifyOtp",
+        "tags": [
+          "Login"
+        ],
+        "description": "send otp with user verify otp",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id of user",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "platform",
+            "in": "formData",
+            "description": "email / mobile",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "code",
+            "in": "formData",
+            "description": "code is otp come on mobile/email",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+
+          },
+          {
+            "name": "deviceId",
+            "in": "formData",
+            "description": "deviceId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "deviceName",
+            "in": "formData",
+            "description": "deviceName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "osVersion",
+            "in": "formData",
+            "description": "osVersion",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appVersion",
+            "in": "formData",
+            "description": "appVersion",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    
+    "/user/forgot-password/detect-user": {
+      "post": {
+        "operationId": "forgotPasswordDetectUser",
+        "tags": [
+          "Forgot Password"
+        ],
+        "description": "forget password detect user api",
+        "parameters": [{
+            "name": "user",
+            "in": "formData",
+            "description": "User Name/ Email/ Mobile",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "Platform from",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appName",
+            "in": "formData",
+            "description": "appName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/forgot-password/send-otp": {
+      "post": {
+        "operationId": "forgotPasswordSendOtp",
+        "tags": [
+          "Forgot Password"
+        ],
+        "description": "forget password send otp api",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "platform",
+            "in": "formData",
+            "description": "platform",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "mobile",
+              "email"
+            ]
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "source igame/igamelive/pokerschool",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "resend",
+            "in": "formData",
+            "description": "resend",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/forgot-password/verify-otp": {
+      "post": {
+        "operationId": "forgotPasswordVerifyOtp",
+        "tags": [
+          "Forgot Password"
+        ],
+        "description": "Forget password verify otp api",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "code",
+            "in": "formData",
+            "description": "Otp",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "platform",
+            "in": "formData",
+            "description": "Mobile / Email",
+            "required": true,
+            "enum": [
+              "mobile",
+              "email"
+            ]
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "igame / igamelive / Pokerschool",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/forgot-password/change": {
+      "post": {
+        "operationId": "forgotPasswordChangePassword",
+        "tags": [
+          "Forgot Password"
+        ],
+        "description": "Forget password change password api",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "newPassword",
+            "in": "formData",
+            "description": "Enter your new password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "confirmPassword",
+            "in": "formData",
+            "description": "Confirm your new password",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "code",
+            "in": "formData",
+            "description": "Otp",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "igame / igamelive / Pokerschool",
+            "type": "string",
+            "enum": [
+              "igame",
+              "igamelive",
+              "igameGames",
+              "igamein"
+            ]
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/token/create": {
+      "post": {
+        "operationId": "Create Token",
+        "tags": [
+          "Token"
+        ],
+        "description": "Create User Token",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/token/validate": {
+      "get": {
+        "parameters": [{
+            "name": "token",
+            "in": "header",
+            "description": "insert user token",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "operationId": "validate Token",
+        "tags": [
+          "Token"
+        ],
+        "description": "validate User Token",
+        "responses": {}
+      }
+    },
+    "/user/campaign/add": {
+      "post": {
+        "operationId": "add campaign",
+        "tags": [
+          "campaign"
+        ],
+        "description": "Add campaign api",
+        "parameters": [{
+            "name": "name",
+            "in": "formData",
+            "description": "Campaign name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "devName",
+            "in": "formData",
+            "description": "Campaign Dev Name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "partnerId",
+            "in": "formData",
+            "description": "partnerId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "channelId",
+            "in": "formData",
+            "description": "channelId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pixelCodeOnReg",
+            "in": "formData",
+            "description": "pixelCodeOnReg",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "pixelCodeOnThank",
+            "in": "formData",
+            "description": "pixelCodeOnThank",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "pixelCodeOnDeposit",
+            "in": "formData",
+            "description": "pixelCodeOnDeposit",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },
+          {
+            "name": "createdBy",
+            "in": "formData",
+            "description": "createdBy",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "updatedBy",
+            "in": "formData",
+            "description": "updatedBy",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/campaign/update": {
+      "post": {
+        "operationId": "Update campaign",
+        "tags": [
+          "campaign"
+        ],
+        "description": "Update campaign api",
+        "parameters": [{
+            "name": "_id",
+            "in": "formData",
+            "description": "_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "formData",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "devName",
+            "in": "formData",
+            "description": "Campaign Dev Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "partnerId",
+            "in": "formData",
+            "description": "partnerId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "channelId",
+            "in": "formData",
+            "description": "channelId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "pixelData",
+            "in": "formData",
+            "description": "pixelData",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },          
+          {
+            "name": "updatedBy",
+            "in": "formData",
+            "description": "updatedBy",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/campaign/findOne": {
+      "get": {
+        "operationId": "find One campaign",
+        "tags": [
+          "campaign"
+        ],
+        "description": "find One campaign api",
+        "parameters": [{
+            "name": "_id",
+            "in": "query",
+            "description": "_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "devName",
+            "in": "query",
+            "description": "Campaign Dev Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/campaign/findAll": {
+      "get": {
+        "operationId": "find All campaign",
+        "tags": [
+          "campaign"
+        ],
+        "description": "find All campaign api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "query",
+            "description": "_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "devName",
+            "in": "query",
+            "description": "Campaign Dev Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/channel/add": {
+      "post": {
+        "operationId": "add channel",
+        "tags": [
+          "channel"
+        ],
+        "description": "add channel api",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "formData",
+            "description": "name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "devName",
+            "in": "formData",
+            "description": "devName",
+            "required": true,
+            "type": "string"
+          },           
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },
+          {
+            "name": "createdBy",
+            "in": "formData",
+            "description": "createdBy",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "updatedBy",
+            "in": "formData",
+            "description": "updatedBy",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/channel/update": {
+      "post": {
+        "operationId": "update channel",
+        "tags": [
+          "channel"
+        ],
+        "description": "update channel api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "formData",
+            "description": "_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "formData",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "devName",
+            "in": "formData",
+            "description": "devName",
+            "required": false,
+            "type": "string"
+          },           
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },          
+          {
+            "name": "updatedBy",
+            "in": "formData",
+            "description": "updatedBy",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/channel/findOne": {
+      "get": {
+        "operationId": "find One channel",
+        "tags": [
+          "channel"
+        ],
+        "description": "find One channel api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "query",
+            "description": "_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "devName",
+            "in": "query",
+            "description": "Campaign Dev Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/channel/findAll": {
+      "get": {
+        "operationId": "find All channel",
+        "tags": [
+          "channel"
+        ],
+        "description": "find All channel api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "query",
+            "description": "_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "devName",
+            "in": "query",
+            "description": "Campaign Dev Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/partner/add": {
+      "post": {
+        "operationId": "add partner",
+        "tags": [
+          "partner"
+        ],
+        "description": "add partner api",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "formData",
+            "description": "name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "channelArr",
+            "in": "formData",
+            "description": "channelArr",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"                
+              }
+            }
+          },  
+          {
+            "name": "type",
+            "in": "formData",
+            "description": "type",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ]
+          },         
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },
+          {
+            "name": "createdBy",
+            "in": "formData",
+            "description": "createdBy",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "updatedBy",
+            "in": "formData",
+            "description": "updatedBy",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/partner/update": {
+      "post": {
+        "operationId": "update partner",
+        "tags": [
+          "partner"
+        ],
+        "description": "update partner  api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "formData",
+            "description": "_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "formData",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "channelArr",
+            "in": "formData",
+            "description": "channelArr",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"                
+              }
+            }
+          },  
+          {
+            "name": "type",
+            "in": "formData",
+            "description": "type",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ]
+          },         
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },         
+          {
+            "name": "updatedBy",
+            "in": "formData",
+            "description": "updatedBy",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/partner/findOne": {
+      "get": {
+        "operationId": "find One partner",
+        "tags": [
+          "partner"
+        ],
+        "description": "find One partner api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "query",
+            "description": "_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },         
+          {
+            "name": "type",
+            "in": "query",
+            "description": "type",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ]
+          },         
+          {
+            "name": "status",
+            "in": "query",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/partner/findAll": {
+      "get": {
+        "operationId": "find All partner",
+        "tags": [
+          "partner"
+        ],
+        "description": "find All partner api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "query",
+            "description": "_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },         
+          {
+            "name": "type",
+            "in": "query",
+            "description": "type",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ]
+          },         
+          {
+            "name": "status",
+            "in": "query",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/campaign-offer/add": {
+      "post": {
+        "operationId": "add campaign-offer",
+        "tags": [
+          "campaign-offer"
+        ],
+        "description": "add campaign-offer api",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "formData",
+            "description": "name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "campaignId",
+            "in": "formData",
+            "description": "campaignId",
+            "required": true,
+            "type": "string"           
+          }, 
+          {
+            "name": "spend",
+            "in": "formData",
+            "description": "spend",
+            "required": false,
+            "type": "integer"           
+          },  
+          {
+            "name": "visits",
+            "in": "formData",
+            "description": "visits",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "signup",
+            "in": "formData",
+            "description": "signup",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "startDate",
+            "in": "formData",
+            "description": "startDate",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "endDate",
+            "in": "formData",
+            "description": "endDate",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "remarks",
+            "in": "formData",
+            "description": "remarks",
+            "required": false,
+            "type": "string"           
+          }, 
+          {
+            "name": "impression",
+            "in": "formData",
+            "description": "impression",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "click",
+            "in": "formData",
+            "description": "click",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "installs",
+            "in": "formData",
+            "description": "installs",
+            "required": false,
+            "type": "integer"           
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"           
+          },                
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },
+          {
+            "name": "createdBy",
+            "in": "formData",
+            "description": "createdBy",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "updatedBy",
+            "in": "formData",
+            "description": "updatedBy",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/campaign-offer/update": {
+      "post": {
+        "operationId": "update campaign-offer",
+        "tags": [
+          "campaign-offer"
+        ],
+        "description": "update campaign-offer api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "formData",
+            "description": "id",
+            "required": true,
+            "type": "string"           
+          }, 
+          {
+            "name": "name",
+            "in": "formData",
+            "description": "name",
+            "required": true,
+            "type": "string"
+          },          
+          {
+            "name": "spend",
+            "in": "formData",
+            "description": "spend",
+            "required": false,
+            "type": "integer"           
+          },  
+          {
+            "name": "visits",
+            "in": "formData",
+            "description": "visits",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "signup",
+            "in": "formData",
+            "description": "signup",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "startDate",
+            "in": "formData",
+            "description": "startDate",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "endDate",
+            "in": "formData",
+            "description": "endDate",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "remarks",
+            "in": "formData",
+            "description": "remarks",
+            "required": false,
+            "type": "string"           
+          }, 
+          {
+            "name": "impression",
+            "in": "formData",
+            "description": "impression",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "click",
+            "in": "formData",
+            "description": "click",
+            "required": false,
+            "type": "integer"           
+          }, 
+          {
+            "name": "installs",
+            "in": "formData",
+            "description": "installs",
+            "required": false,
+            "type": "integer"           
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"           
+          },                
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },         
+          {
+            "name": "updatedBy",
+            "in": "formData",
+            "description": "updatedBy",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/campaign-offer/findOne": {
+      "get": {
+        "operationId": "find one campaign-offer",
+        "tags": [
+          "campaign-offer"
+        ],
+        "description": "find one campaign-offer api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "query",
+            "description": "_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },    
+          {
+            "name": "status",
+            "in": "query",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/campaign-offer/findAll": {
+      "get": {
+        "operationId": "find All campaign-offer",
+        "tags": [
+          "campaign-offer"
+        ],
+        "description": "find All campaign-offer api",
+        "parameters": [
+          {
+            "name": "_id",
+            "in": "query",
+            "description": "_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },    
+          {
+            "name": "status",
+            "in": "query",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/general/info": {
+      "get": {
+        "summary": "User General Info",
+        "parameters": [{
+          "name": "userId",
+          "in": "query",
+          "description": "User Id",
+          "required": true,
+          "type": "number"
+        }],
+        "operationId": "User General Info",
+        "tags": [
+          "User General Info"
+        ],
+        "description": "User General Info",
+        "responses": {}
+      },
+      "post": {
+        "summary": "User General Info",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "popup",
+            "in": "formData",
+            "description": "Pop Up Counter",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "rummyPopup",
+            "in": "formData",
+            "description": "Rummy Pop UP Counter",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "notificationIconClick",
+            "in": "formData",
+            "description": "Notifiction Click Timing",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "userDocumentStatus",
+            "in": "formData",
+            "description": "User KYC Document Status",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "pushId",
+            "in": "formData",
+            "description": "Notification Push Id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "rummyPushId",
+            "in": "formData",
+            "description": "Rummy Notification Push Id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "pushIdAndroid",
+            "in": "formData",
+            "description": "Android Push Id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "pushIdIos",
+            "in": "formData",
+            "description": "iOs Push Id",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "operationId": "User General Info",
+        "tags": [
+          "User General Info"
+        ],
+        "description": "User General Info",
+        "responses": {}
+      }
+    },
+    "/user/redeem/info": {
+      "get": {
+        "summary": "Internal request for User Redeem Info",
+        "parameters": [{
+          "name": "userId",
+          "in": "query",
+          "description": "User Id",
+          "required": true,
+          "type": "number"
+        }],
+        "operationId": "User Redeem Info",
+        "tags": [
+          "User Redeem Info"
+        ],
+        "description": "User Redeem Info",
+        "responses": {}
+      }
+    },
+    "/user/admin/module": {
+      "get": {
+        "summary": "Internal request for Admin Module Info",
+        "parameters": [{
+            "name": "adminId",
+            "in": "query",
+            "description": "User Id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "moduleId",
+            "in": "query",
+            "description": "Module Id",
+            "required": true,
+            "type": "number"
+          }
+        ],
+        "operationId": "Admin Module Info",
+        "tags": [
+          "Admin Module Info"
+        ],
+        "description": "Admin Module Info",
+        "responses": {}
+      }
+    },
+    "/user/real-to-vip": {
+      "post": {
+        "summary": "Real to Vip transaction",
+        "parameters": [{
+            "name": "userId",
+            "in": "formData",
+            "description": "User Id",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "amount",
+            "in": "formData",
+            "description": "Amount",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "operationId": "real-to-vip",
+        "tags": [
+          "Real To Vip"
+        ],
+        "description": "Real To Vip",
+        "responses": {}
+      }
+    },
+    "/user/register": {
+      "post": {
+        "summary": "User registration api",
+        "parameters": [{
+            "name": "userName",
+            "in": "formData",
+            "description": "Unique username of user",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "password",
+            "in": "formData",
+            "description": "password is unique for each user",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "in": "formData",
+            "description": "email is unique for each user",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "Signup source",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "otp",
+            "in": "formData",
+            "description": "Otp for signup",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "mobile",
+            "in": "formData",
+            "description": "mobile number is unique for each user",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "user",
+            "in": "formData",
+            "description": "mobile/email",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "deviceId",
+            "in": "formData",
+            "description": "deviceId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "appName",
+            "in": "formData",
+            "description": "appName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "operationId": "user-register",
+        "tags": [
+          "Registeration"
+        ],
+        "description": "Register a user through api",
+        "responses": {}
+      }
+    },
+    "/user/register/send-otp": {
+      "post": {
+        "summary": "User registration api",
+        "parameters": [{
+            "name": "mobile",
+            "in": "formData",
+            "description": "mobile",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "Source",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resend",
+            "in": "formData",
+            "description": "resend",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "operationId": "user-register-otp",
+        "tags": [
+          "Registeration"
+        ],
+        "description": "Send mobile otp to register a user",
+        "responses": {}
+      }
+    },
+    "/user/register/freeroll/send-otp": {
+      "post": {
+        "summary": "User registration freeroll api",
+        "parameters": [{
+            "name": "user",
+            "in": "formData",
+            "description": "user",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "in": "formData",
+            "description": "Source",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "clientName",
+            "in": "formData",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          },          
+          {
+            "name": "appName",
+            "in": "formData",
+            "description": "appName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "signupCode",
+            "in": "formData",
+            "description": "signupCode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "deviceId",
+            "in": "formData",
+            "description": "deviceId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resend",
+            "in": "formData",
+            "description": "resend",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "operationId": "user-register-freeroll-otp",
+        "tags": [
+          "Registeration"
+        ],
+        "description": "Send mobile otp to register a user",
+        "responses": {}
+      }
+    },
+    "/admin/role/module-master": {
+      "post": {
+        "summary": "admin module master api",
+        "parameters": [{
+            "name": "urlName",
+            "in": "formData",
+            "description": "url name of module",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "moduleDevName",
+            "in": "formData",
+            "description": "module dev name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "moduleDispName",
+            "in": "formData",
+            "description": "moduleDispName",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "displayOrder",
+            "in": "formData",
+            "description": "displayOrder",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },
+          {
+            "name": "isMenu",
+            "in": "formData",
+            "description": "isMenu",
+            "required": true,
+            "type": "boolean"
+          },
+          {
+            "name": "isVisible",
+            "in": "formData",
+            "description": "isVisible",
+            "required": true,
+            "type": "boolean"
+          }
+        ],
+        "operationId": "user-admin-roles",
+        "tags": [
+          "Admin"
+        ],
+        "description": "admin module",
+        "responses": {}
+      },
+      "put": {
+        "summary": "admin update module master api",
+        "parameters": [{
+            "name": "_id",
+            "in": "formData",
+            "description": "mongodb _id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "urlName",
+            "in": "formData",
+            "description": "url name of module",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "moduleDevName",
+            "in": "formData",
+            "description": "module dev name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "moduleDispName",
+            "in": "formData",
+            "description": "moduleDispName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "displayOrder",
+            "in": "formData",
+            "description": "displayOrder",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          },
+          {
+            "name": "isMenu",
+            "in": "formData",
+            "description": "isMenu",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "isVisible",
+            "in": "formData",
+            "description": "isVisible",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "operationId": "update-user-admin-module",
+        "tags": [
+          "Admin"
+        ],
+        "description": "admin module",
+        "responses": {}
+      },
+      "get": {
+        "operationId": "get-user-admin-module",
+        "tags": [
+          "Admin"
+        ],
+        "description": "get user profile info",
+        "parameters": [{
+            "name": "_id",
+            "in": "query",
+            "description": "_id is required",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "moduleDevName",
+            "in": "query",
+            "description": "clientName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/admin/role/getAll-module-master": {
+      "get": {
+        "operationId": "getAll-user-admin-module",
+        "tags": [
+          "Admin"
+        ],
+        "description": "get user profile info",
+        "parameters": [{
+          "name": "status",
+          "in": "query",
+          "description": "status",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "INACTIVE"
+          ]
+        }],
+        "responses": {}
+      }
+    },
+    "/admin/role/role-master": {
+      "post": {
+        "summary": "admin role master api",
+        "parameters": [{
+            "name": "roleDevName",
+            "in": "formData",
+            "description": "roleDevName",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "roleDispName",
+            "in": "formData",
+            "description": "roleDispName",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "in": "formData",
+            "description": "description",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "operationId": "add-admin-roles",
+        "tags": [
+          "Admin"
+        ],
+        "description": "admin module",
+        "responses": {}
+      },
+      "put": {
+        "summary": "admin update module master api",
+        "parameters": [{
+            "name": "_id",
+            "in": "formData",
+            "description": "mongodb _id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "roleDevName",
+            "in": "formData",
+            "description": "roleDevName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "roleDispName",
+            "in": "formData",
+            "description": "roleDispName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "in": "formData",
+            "description": "description",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "formData",
+            "description": "status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ]
+          }
+        ],
+        "operationId": "update-admin-role",
+        "tags": [
+          "Admin"
+        ],
+        "description": "admin module",
+        "responses": {}
+      },
+      "get": {
+        "operationId": "get-admin-role",
+        "tags": [
+          "Admin"
+        ],
+        "description": "get role for admin",
+        "parameters": [{
+            "name": "_id",
+            "in": "query",
+            "description": "_id is required",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "roleDevName",
+            "in": "query",
+            "description": "roleDevName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/admin/role/getAll-role-master": {
+      "get": {
+        "operationId": "getAll-admin-module",
+        "tags": [
+          "Admin"
+        ],
+        "description": "get roles of all admin",
+        "parameters": [{
+          "name": "status",
+          "in": "query",
+          "description": "status",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "INACTIVE"
+          ]
+        }],
+        "responses": {}
+      }
+    },
+    "/admin/role/module-category": {
+      "post": {
+        "summary": "admin role master api",
+        "parameters": [{
+          "name": "moduleCategory",
+          "in": "body",
+          "description": "module category",
+          "required": true,
+          "type": "string",
+          "schema": {
+            "$ref": "#/definitions/moduleCategory"
+          }
+        }],
+        "operationId": "add-admin-module-category",
+        "tags": [
+          "Admin"
+        ],
+        "description": "admin module",
+        "responses": {}
+      },
+      "put": {
+        "summary": "admin update module category api",
+        "parameters": [{
+          "name": "moduleCategory",
+          "in": "body",
+          "description": "module category",
+          "required": true,
+          "type": "string",
+          "schema": {
+            "$ref": "#/definitions/moduleCategory"
+          }
+        }],
+        "operationId": "update-module-category-api",
+        "tags": [
+          "Admin"
+        ],
+        "responses": {}
+      },
+      "get": {
+        "operationId": "get-admin-category-module",
+        "tags": [
+          "Admin"
+        ],
+        "description": "get role for admin",
+        "parameters": [{
+            "name": "_id",
+            "in": "query",
+            "description": "_id is required",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "categoryDevName",
+            "in": "query",
+            "description": "categoryDevName",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/admin/role/getAll-module-category": {
+      "get": {
+        "operationId": "getAll-module-category",
+        "tags": [
+          "Admin"
+        ],
+        "description": "get roles of all admin",
+        "parameters": [{
+          "name": "status",
+          "in": "query",
+          "description": "status",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "INACTIVE"
+          ]
+        }],
+        "responses": {}
+      }
+    }
+  },
+  "definitions": {
+    "moduleCategory": {
+      "type": "object",
+      "required": [
+        "categoryDevName",
+        "categoryName",
+        "displayOrder",
+        "parentCategoryId"
+      ],
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "This field is used when we "
+        },
+        "categoryDevName": {
+          "type": "string",
+          "description": "Module Category Dev Name"
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "category name of module"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "display order of module"
+        },
+        "parentCategoryId": {
+          "type": "string",
+          "description": "Parent Id of Module but it is a object Id"
+        }
+      }
+    }
+  }
+}
